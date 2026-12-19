@@ -1,0 +1,20 @@
+---
+layout: section
+title: Articles
+summary: Articles by Yusuf Can Bayrak.
+---
+{% assign entries = site.pages | where: "kind", "article" %}
+{% assign months = entries | group_by: "published_on" | sort: "name" | reverse %}
+{% for month in months %}
+  {% assign items = month.items | sort: "url" %}
+  {% for entry in items %}
+    <div class="story">
+      {% include metadata.html entry=entry %}
+      <h2><a href="{{ entry.url | relative_url }}">{{ entry.title | escape }}</a></h2>
+      <p>{{ entry.summary | escape }}</p>
+      <a href="{{ entry.url | relative_url }}" class="read">
+        Read article <svg aria-hidden="true"><use href="#arrow"/></svg>
+      </a>
+    </div>
+  {% endfor %}
+{% endfor %}

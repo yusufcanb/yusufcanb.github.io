@@ -1,0 +1,28 @@
+<header class="toolbar">
+  <a id="home-link" href="{{ '/' | relative_url }}" aria-label="Home" title="Home">
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M3 10 12 2.5 21 10v10a1 1 0 0 1-1 1h-5.5v-8h-5v8H4a1 1 0 0 1-1-1Z"/>
+    </svg>
+  </a>
+  <div class="tools" hidden>
+    <button id="appearance" popovertarget="type-panel" aria-label="Reading settings" title="Reading settings">Aa</button>
+    <div id="type-panel" popover>
+      <div class="setting">
+        <label for="scale">Text size</label>
+        <output for="scale" id="percent"></output>
+      </div>
+      <input type="range" min="90" max="140" step="10" value="100" id="scale">
+      <div class="setting">
+        <label for="typeface">Typeface</label>
+        <select id="typeface">
+          <option value="book">Garamond</option>
+          <option value="classic">Times</option>
+          <option value="sans">Sans serif</option>
+        </select>
+      </div>
+    </div>
+    <button id="theme" aria-label="Night mode" title="Night mode" aria-pressed="false">
+      <svg aria-hidden="true"><use href="#moon"/></svg>
+    </button>
+  </div>
+</header>

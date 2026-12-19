@@ -1,0 +1,10 @@
+- title: Resume
+  path: /resume/
+  icon: document
+- title: Articles
+  path: /articles/
+  icon: quill
+  reading: true
+- title: Chronicles
+  path: /chronicles/
+  icon: pictures

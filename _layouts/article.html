@@ -1,0 +1,9 @@
+---
+layout: default
+---
+<article id="{{ page.dir | split: '/' | last }}" class="page text">
+  <a class="chapter-label" href="{{ page.section | relative_url }}">Articles</a>
+  <h1>{{ page.title | escape }}</h1>
+  {% include metadata.html entry=page %}
+  {{ content }}
+</article>

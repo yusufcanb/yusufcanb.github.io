@@ -1,25 +1,15 @@
-<!doctype html>
-<html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Hello World | Yusuf Can Bayrak</title>
-  <style>
-    body {
-      max-width: 42rem;
-      margin: 15vh auto;
-      padding: 0 1.5rem;
-      font: 1.125rem/1.6 system-ui, sans-serif;
-      color: #24211d;
-      background: #faf8f3;
-    }
-    h1 { font-size: clamp(2.5rem, 9vw, 5rem); line-height: 1.05; }
-  </style>
-</head>
-<body>
-  <main>
-    <h1>Hello, world!</h1>
-    <p>A little corner of the web for things I make.</p>
-  </main>
-</body>
-</html>
+---
+layout: default
+title: Home
+---
+<section id="contents" class="page cover">
+  <h1>{{ site.title }}</h1>
+  <p class="byline">Builder</p>
+  <nav class="index" aria-label="Chapters">
+    {% for section in site.data.navigation %}
+      <a href="{{ section.path | relative_url }}"{% if section.reading %} data-reading{% endif %}>
+        <svg aria-hidden="true"><use href="#{{ section.icon }}"/></svg>{{ section.title }}
+      </a>
+    {% endfor %}
+  </nav>
+</section>

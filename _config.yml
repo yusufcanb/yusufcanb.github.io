@@ -1,0 +1,20 @@
+title: Yusuf Can Bayrak
+description: Yusuf Can Bayrak, Builder. Articles and Machine Dreams, an annual collage project.
+url: https://yusufcanb.github.io
+baseurl: ""
+repository: yusufcanb/yusufcanb.github.io
+markdown: kramdown
+kramdown:
+  input: GFM
+exclude:
+  - Gemfile
+  - Gemfile.lock
+  - PLAN.md
+  - README.md
+  - vendor
+  - tests
+defaults:
+  - scope:
+      path: "articles"
+    values:
+      section: /articles/

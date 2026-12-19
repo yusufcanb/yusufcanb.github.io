@@ -1,0 +1,6 @@
+{% assign date = include.entry.published_on %}
+{% if date.size == 7 %}{% assign date = date | append: '-01' %}{% endif %}
+<p class="metadata">
+  <time datetime="{{ include.entry.published_on }}">{{ date | date: "%B %Y" }}</time>
+  {% if include.entry.minutes %} · {{ include.entry.minutes }} min read{% endif %}
+</p>

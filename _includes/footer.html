@@ -1,0 +1,27 @@
+<footer>
+  {% if page.url == '/' %}
+    <small id="copyright">© <span id="year">{{ site.time | date: "%Y" }}</span> {{ site.title }}</small>
+  {% else %}
+    {% assign sections = site.data.navigation %}
+    {% for section in sections %}
+      {% if page.url == section.path or page.section == section.path %}
+        {% if page.kind == 'article' %}
+          {% assign previous = section %}
+        {% elsif forloop.first == false %}
+          {% assign prev_index = forloop.index0 | minus: 1 %}
+          {% assign previous = sections[prev_index] %}
+        {% endif %}
+        {% assign following = sections[forloop.index] %}
+        {% break %}
+      {% endif %}
+    {% endfor %}
+    <a id="previous" href="{{ previous.path | default: '/' | relative_url }}">
+      <svg aria-hidden="true"><use href="#arrow"/></svg>
+      <span>{{ previous.title | default: "Home" }}</span>
+    </a>
+    <a id="next" href="{{ following.path | default: '/' | relative_url }}">
+      <span>{{ following.title | default: "Home" }}</span>
+      <svg aria-hidden="true"><use href="#arrow"/></svg>
+    </a>
+  {% endif %}
+</footer>
