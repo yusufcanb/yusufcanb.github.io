@@ -19,8 +19,8 @@ function store(key, value) {
 function restorePreferences() {
   const saved = load('theme', load('night', false) ? 'black' : 'white');
   root.dataset.theme = ['white', 'sepia', 'black'].includes(saved) ? saved : 'white';
-  const font = load('font', 'book');
-  root.dataset.font = ['book', 'classic', 'sans'].includes(font) ? font : 'book';
+  const font = load('font', 'classic');
+  root.dataset.font = ['classic', 'sans', 'fraunces', 'space-mono'].includes(font) ? font : 'classic';
   const size = load('size', 100);
   root.style.setProperty('--scale', [90, 100, 110, 120, 130, 140].includes(Number(size)) ? size / 100 : 1);
 }

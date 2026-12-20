@@ -2,6 +2,7 @@
 layout: article
 kind: article
 lang: de
+published: false
 translation_key: word-embeddings
 title: RAG mit Worteinbettungen verstehen
 permalink: /de/texte/rag-mit-worteinbettungen-verstehen/

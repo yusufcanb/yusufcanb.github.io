@@ -2,6 +2,7 @@
 layout: article
 kind: article
 lang: it
+published: false
 translation_key: word-embeddings
 title: Capire la RAG con i word embedding
 permalink: /it/scritti/capire-la-rag-con-i-word-embedding/

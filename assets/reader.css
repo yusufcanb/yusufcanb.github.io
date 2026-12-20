@@ -1,25 +1,50 @@
 @font-face {
-  font-family: "EB Garamond";
-  src: url(fonts/garamond.woff2) format("woff2");
-  font-weight: 400 800;
+  font-family: Fraunces;
+  src: url(fonts/fraunces/regular.woff2) format("woff2");
+  font-weight: 100 900;
   font-display: swap;
 }
 @font-face {
-  font-family: "EB Garamond";
-  src: url(fonts/garamond-italic.woff2) format("woff2");
-  font-weight: 400 800;
+  font-family: Fraunces;
+  src: url(fonts/fraunces/italic.woff2) format("woff2");
+  font-weight: 100 900;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Space Mono";
+  src: url(fonts/space-mono/regular.woff2) format("woff2");
+  font-display: swap;
+}
+@font-face {
+  font-family: "Space Mono";
+  src: url(fonts/space-mono/italic.woff2) format("woff2");
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Space Mono";
+  src: url(fonts/space-mono/bold.woff2) format("woff2");
+  font-weight: 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Space Mono";
+  src: url(fonts/space-mono/bold-italic.woff2) format("woff2");
+  font-weight: 700;
   font-style: italic;
   font-display: swap;
 }
 
 :root {
   --scale: 1;
-  --reader: "EB Garamond", "Times New Roman", serif;
+  --reader: "Times New Roman", Times, serif;
   --gutter: clamp(20px, 3vw, 40px);
   --bar: clamp(60px, 8vh, 80px);
 }
-:root[data-font=classic] { --reader: "Times New Roman", serif }
 :root[data-font=sans] { --reader: Arial, sans-serif }
+:root[data-font=fraunces] { --reader: Fraunces, Georgia, serif }
+:root[data-font=space-mono] { --reader: "Space Mono", monospace }
 :root, [data-theme=white] {
   color-scheme: light;
   --paper: #fff;
@@ -50,7 +75,7 @@ body {
   margin: 0;
   color: var(--ink);
   background: var(--paper);
-  font: 16px/1.3 "EB Garamond", "Times New Roman", serif;
+  font: 16px/1.3 var(--reader);
 }
 .paper {
   min-height: 100vh;
@@ -118,7 +143,7 @@ h1, h2, p { margin: 0 }
 .tools { margin-left: auto; margin-right: -11px; gap: 5px }
 .toolbar summary { cursor: pointer; list-style: none }
 .toolbar summary::-webkit-details-marker { display: none }
-#appearance { font: 25px/1 "EB Garamond", serif; letter-spacing: -.05em }
+#appearance { font: 25px/1 var(--reader); letter-spacing: -.05em }
 #home-link:hover, .toolbar button:hover, .toolbar summary:hover, .toolbar details[open] summary,
 #language a:hover { background: var(--shade) }
 .panel {
@@ -163,11 +188,11 @@ h1, h2, p { margin: 0 }
 .palettes label:has(:focus-visible) { outline: 1px dashed; outline-offset: 4px }
 .setting { justify-content: space-between; flex-wrap: wrap }
 #scale { width: 100%; accent-color: var(--ink); margin: 0 0 12px; cursor: pointer }
-#typeface { border: 1px solid var(--line); background: transparent; padding: 6px; font-size: 16px; color: inherit }
+#typeface { min-height: 44px; border: 1px solid var(--line); background: transparent; padding: 6px; font-size: 16px; color: inherit }
 #typeface option { background: var(--paper) }
 
 main { flex: 1; display: grid; grid-template-columns: minmax(0, 1fr) }
-.page { font-family: var(--reader); overflow-wrap: anywhere; scroll-margin-top: var(--bar) }
+.page { overflow-wrap: anywhere; scroll-margin-top: var(--bar) }
 .cover {
   display: flex;
   flex-direction: column;
@@ -273,14 +298,19 @@ pre { padding: .8em; background: var(--shade); line-height: 1.2 }
 table { border-collapse: collapse; font-size: .9em }
 th, td { padding: .5em; border: 1px solid var(--line) }
 .source { margin-top: 2em; font-style: italic }
-[data-font=sans] .page { font-size: calc(18px * var(--scale)) }
+[data-font=sans] .text { font-size: calc(18px * var(--scale)) }
 [data-font=sans] .cover h1 { font-weight: 400; font-size: calc(clamp(32px, 6vw, 52px) * var(--scale)) }
 [data-font=sans] .index a, [data-font=sans] .byline { font-size: calc(20px * var(--scale)) }
+[data-font=fraunces] .text { font-size: calc(19px * var(--scale)) }
+[data-font=space-mono] .text { font-size: calc(17px * var(--scale)); line-height: 1.65 }
+[data-font=space-mono] .cover h1 { font-size: calc(clamp(29px, 9.2vw, 50px) * var(--scale)) }
+[data-font=space-mono] .byline { font-size: calc(17px * var(--scale)); line-height: 1.5 }
+[data-font=space-mono] .index a { font-size: calc(20px * var(--scale)) }
 
 @media (max-width: 700px) {
   :root { --bar: 64px; --gutter: clamp(20px, 6vw, 40px) }
   .cover { padding-block: 36px }
-  .cover h1 { font-size: calc(clamp(36px, 10.2vw, 55px) * var(--scale)) }
+  .cover h1 { font-size: calc(clamp(32px, 10.2vw, 55px) * var(--scale)) }
   .byline { font-size: calc(clamp(18px, 4.8vw, 24px) * var(--scale)) }
   .chapter-label { font-size: calc(13px * var(--scale)); gap: 12px }
   .index a { min-height: clamp(46px, 6.7vh, 65px); font-size: calc(23px * var(--scale)) }
@@ -291,6 +321,8 @@ th, td { padding: .5em; border: 1px solid var(--line) }
   .tools { gap: 1px }
 }
 @media (max-width: 390px) {
+  #type-panel { padding-inline: 12px }
+  .setting { gap: 6px }
   .index svg { margin-right: .4em }
   footer a span { font-size: 13px }
 }
@@ -302,7 +334,7 @@ th, td { padding: .5em; border: 1px solid var(--line) }
   .paper, body { margin: 0; padding: 0; background: white; box-shadow: none; display: block }
   .paper::before, .toolbar, footer, details { display: none }
   main { display: block }
-  .text, [data-font=sans] .text { font-size: 12pt; padding: 0; width: auto }
+  :root .text { font-size: 12pt; padding: 0; width: auto }
   pre { white-space: pre-wrap }
   a { text-decoration: none }
   @page { margin: 20mm }

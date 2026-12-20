@@ -12,7 +12,6 @@ en:
   settings: Reading settings
   size: Text size
   typeface: Typeface
-  sans: Sans serif
   theme: Theme
   white: White
   sepia: Sepia
@@ -21,10 +20,7 @@ en:
   dark_mode: Switch to black
   status: Under construction
   years: Dreams by year
-  in_language:
-    en: In English
-    de: In German
-    it: In Italian
+  no_articles: No articles in English yet.
 de:
   name: Deutsch
   building: Derzeit entwickle ich Harnesses für KI-Agenten.
@@ -39,7 +35,6 @@ de:
   settings: Leseeinstellungen
   size: Schriftgröße
   typeface: Schriftart
-  sans: Serifenlos
   theme: Farbschema
   white: Weiß
   sepia: Sepia
@@ -48,10 +43,7 @@ de:
   dark_mode: Zu Schwarz wechseln
   status: In Arbeit
   years: Träume nach Jahr
-  in_language:
-    en: Auf Englisch
-    de: Auf Deutsch
-    it: Auf Italienisch
+  no_articles: Noch keine Artikel auf Deutsch.
 it:
   name: Italiano
   building: Attualmente sviluppo harness per agenti di IA.
@@ -66,7 +58,6 @@ it:
   settings: Impostazioni di lettura
   size: Dimensione del testo
   typeface: Carattere
-  sans: Senza grazie
   theme: Tema
   white: Bianco
   sepia: Seppia
@@ -75,7 +66,4 @@ it:
   dark_mode: Passa al tema nero
   status: In costruzione
   years: Sogni per anno
-  in_language:
-    en: In inglese
-    de: In tedesco
-    it: In italiano
+  no_articles: Ancora nessun articolo in italiano.

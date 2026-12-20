@@ -7,16 +7,20 @@ layout: default
   {{ content }}
   {% if page.translation_key == "writing" %}
     {% assign articles = site.pages | where: "kind", "article" %}
-    {% assign originals = articles | where: "original", true | sort: "published_on" | reverse %}
-    <nav class="entries" aria-label="{{ ui.titles.writing }}">
-      {% for original in originals %}
-        {% assign entry = articles | where: "translation_key", original.translation_key | where: "lang", page.lang | first | default: original %}
-        <a href="{{ entry.url | relative_url }}" hreflang="{{ entry.lang }}">
-          <span lang="{{ entry.lang }}">{{ entry.title | escape }}</span>
-          {% if entry.lang != page.lang %}<small>({{ ui.in_language[entry.lang] }})</small>{% endif %}
-        </a>
-      {% endfor %}
-    </nav>
+    {% assign localized = articles | where: "lang", page.lang %}
+    {% if localized.size > 0 %}
+      {% assign originals = articles | where: "original", true | sort: "published_on" | reverse %}
+      <nav class="entries" aria-label="{{ ui.titles.writing }}">
+        {% for original in originals %}
+          {% assign entry = localized | where: "translation_key", original.translation_key | first %}
+          {% if entry %}
+            <a href="{{ entry.url | relative_url }}" hreflang="{{ entry.lang }}">{{ entry.title | escape }}</a>
+          {% endif %}
+        {% endfor %}
+      </nav>
+    {% else %}
+      <p class="status">{{ ui.no_articles }}</p>
+    {% endif %}
   {% elsif page.translation_key == "dreams" %}
     {% assign years = site.pages | where: "kind", "dream" | where: "lang", page.lang | sort: "title" | reverse %}
     <nav class="entries" aria-label="{{ ui.years }}">
