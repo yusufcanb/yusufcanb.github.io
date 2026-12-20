@@ -1,5 +1,5 @@
 title: Yusuf Can Bayrak
-description: Yusuf Can Bayrak, Builder. Articles and Machine Dreams, an annual collage project.
+description: Yusuf Can Bayrak, Builder. Articles and annual chronicles.
 url: https://yusufcanb.github.io
 baseurl: ""
 repository: yusufcanb/yusufcanb.github.io
@@ -18,3 +18,11 @@ defaults:
       path: "articles"
     values:
       section: /articles/
+  - scope:
+      path: "chronicles"
+    values:
+      section: /chronicles/
+plugins:
+  - jekyll-redirect-from
+redirect_from:
+  json: false

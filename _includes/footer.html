@@ -5,7 +5,7 @@
     {% assign sections = site.data.navigation %}
     {% for section in sections %}
       {% if page.url == section.path or page.section == section.path %}
-        {% if page.kind == 'article' %}
+        {% if page.url != section.path %}
           {% assign previous = section %}
         {% elsif forloop.first == false %}
           {% assign prev_index = forloop.index0 | minus: 1 %}

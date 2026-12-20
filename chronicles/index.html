@@ -1,9 +1,11 @@
 ---
 layout: section
 title: Chronicles
-summary: Machine Dreams, an annual collage drawn from the books, albums, notes and quotes I've collected.
+summary: Annual chronicles by Yusuf Can Bayrak.
 ---
-<h2 class="series-title">Machine Dreams</h2>
-<p>Each year, I feed a machine the books I’ve read, the albums I’ve listened to, the notes I’ve written, and the quotes I’ve saved.</p>
-<p>It dreams up a collage and writes a caption for it.</p>
-<p class="status">Under construction</p>
+{% assign years = site.pages | where: "kind", "chronicle" | sort: "title" | reverse %}
+<nav class="entries" aria-label="Chronicles by year">
+  {% for year in years %}
+    <a href="{{ year.url | relative_url }}">{{ year.title | escape }}</a>
+  {% endfor %}
+</nav>

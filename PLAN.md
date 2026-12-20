@@ -1,13 +1,13 @@
 # Personal site plan
 
-**Status** — The site builds as five independent pages. GitHub Pages publishes the repository root on `master`. Run the release checks below before each push.
+**Status** — The site builds as seven independent pages. GitHub Pages publishes the repository root on `master`. Run the release checks below before each push.
 
 ## Current content
 
 - [x] Home displays Yusuf Can Bayrak with the title “Builder”. Center ©, the current year and Yusuf Can Bayrak in the home footer.
-- [x] Resume shows only “Under construction” beneath the heading.
-- [x] Articles contains the word embeddings article and its four diagrams.
-- [x] Chronicles introduces *Machine Dreams* and shows “Under construction”. Each year the machine turns the books, albums, notes and quotes Yusuf collected into a collage and a caption. Leave the gallery empty until a finished work is available.
+- [x] About shows only “Under construction” beneath the heading. The former `/resume/` URL redirects to `/about/`.
+- [x] Articles lists linked titles only. The reader shows the full text and diagrams without dates or reading times.
+- [x] Chronicles links to separate 2026 and 2025 pages. Both show “Under construction” until entries are ready.
 
 **Goal** — A reader can open, refresh, share or print any page directly. An author can add an article by creating a folder with a Markdown file and its images.
 
@@ -18,10 +18,12 @@ Use Jekyll to generate static HTML for GitHub Pages. Each public directory has o
 | Source in the repository | Public path | Purpose |
 | --- | --- | --- |
 | `index.html` | `/` | Home and section links |
-| `resume/index.md` | `/resume/` | Under construction |
+| `about/index.md` | `/about/` | Under construction |
 | `articles/index.html` | `/articles/` | Article list, newest first |
 | `articles/word-embeddings/index.md` | `/articles/word-embeddings/` | Existing RAG article |
-| `chronicles/index.html` | `/chronicles/` | Machine Dreams introduction and construction status |
+| `chronicles/index.html` | `/chronicles/` | Year links, newest first |
+| `chronicles/2026/index.md` | `/chronicles/2026/` | 2026 entry |
+| `chronicles/2025/index.md` | `/chronicles/2025/` | 2025 entry |
 
 Use short, stable, lowercase folder names with hyphens. Keep a folder name when its title changes so existing links continue to work. Use fragments only for locations within a document, such as `/articles/word-embeddings/#key-terms`.
 
@@ -29,12 +31,12 @@ Use short, stable, lowercase folder names with hyphens. Keep a folder name when 
 
 - Store the three section names, paths and order in `_data/navigation.yml`. Generate the home list and section footer links from this file. Every page has a Home icon at the top left. Detail pages also link back to their section.
 - Put the shared document shell in `_layouts/default.html` and the toolbar and footer in `_includes/`. Use standard links with trailing slashes. Apply Jekyll’s `relative_url` filter to site paths so links and shared assets work from nested pages.
-- Keep the warm paper, serif typography, narrow reading column and responsive layout. Revisit the home design separately. Leave out bookmarks, numbering and the skyline.
+- Fill the viewport with the warm paper background. Keep the text column narrow and responsive. Leave out bookmarks, numbering and the skyline.
 - Keep CSS, fonts, their license and optional scripts in `assets/`. Use JavaScript for appearance settings, swiping and keyboard shortcuts. All navigation, text, images and article outlines must work with JavaScript disabled.
 
 ## Adding an article
 
-Create `articles/<slug>/index.md` and keep any images alongside it. Use the existing article as a model. Copy the front matter below, change its values, then write the article under the closing line. The reading time in minutes is optional.
+Create `articles/<slug>/index.md` and keep any images alongside it. Use the existing article as a model. Copy the front matter below, change its values, then write the article under the closing line. The publication date is used only for sorting.
 
 ```markdown
 ---
@@ -42,8 +44,6 @@ layout: article
 kind: article
 title: Demystifying RAGs with Word Embeddings
 published_on: "2025-07"
-minutes: 6
-summary: How word vectors help a search engine find passages with similar meaning.
 ---
 
 ## Key Terms
@@ -51,7 +51,11 @@ summary: How word vectors help a search engine find passages with similar meanin
 ![Retrieval and embedding flows](rag-architecture.png)
 ```
 
-The layout supplies the title and metadata. Only individual entries set `kind`. The index filters `site.pages` by `kind` and sorts by `published_on` descending, then by folder name for ties. Use quoted ISO dates such as `"2025-07"` or `"2025-07-14"`. A new entry appears on the next build without manual edits to the list or JavaScript.
+The layout supplies the title and a link back to Articles. Only individual entries set `kind`. The index filters `site.pages` by `kind` and sorts by `published_on` descending, then by folder name for ties. Use quoted ISO dates such as `"2025-07"` or `"2025-07-14"`. A new entry appears on the next build without manual edits to the list or JavaScript.
+
+## Adding a year
+
+Create `chronicles/YYYY/index.md` with `layout: article`, `kind: chronicle` and the quoted year as its title. The index lists these pages automatically, newest first.
 
 ## Implementation checklist
 
@@ -60,14 +64,14 @@ The migration is complete. Repeat the checks in section 3 when adding content or
 ### 1. Prove folder navigation
 
 - [x] Set up Ruby and Bundler for local builds. Add `_config.yml`, a Gemfile using the GitHub Pages gem, and build exclusions for `PLAN.md`, test files and demo assets. Ignore generated `_site/` and local caches.
-- [x] Extract the shared layout and navigation. Build `/` and `/resume/` first. Use a normal link between them and verify direct loads, refresh, Back and printing with JavaScript disabled.
+- [x] Extract the shared layout and navigation. Build `/` and `/about/` first. Use a normal link between them and verify direct loads, refresh, Back and printing with JavaScript disabled.
 - [x] Compare the static home page and sections with the original prototype.
 
 ### 2. Migrate content
 
 - [x] Build the Articles and Chronicles pages. Move the word embeddings article and its diagrams together. Preserve heading IDs, the collapsible outline, code, tables, references and source credit.
 - [x] Verify that adding a temporary second article generates its own page and updates the article list. Remove the fixture after the check.
-- [x] Carry over the Machine Dreams introduction and construction status. Keep the resume and gallery placeholders free of sample content.
+- [x] Keep the About and annual Chronicles pages free of sample content.
 - [x] Remove the hidden sections, `showPage()`, hash routing and JavaScript-generated footer links.
 
 ### 3. Verify and release

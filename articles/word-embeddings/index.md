@@ -3,8 +3,6 @@ layout: article
 kind: article
 title: Demystifying RAGs with Word Embeddings
 published_on: "2025-07"
-minutes: 6
-summary: How word vectors help a search engine find passages that use different words for the same idea.
 ---
 
 > Before diving deep into this article, I highly suggest you to check [Key Terms](#key-terms) and spend 2-3 minutes playing [Semantris](https://research.google.com/semantris/) by Google to get an intuitive feel for how words relate to each other semantically.

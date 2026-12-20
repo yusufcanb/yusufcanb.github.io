@@ -13,7 +13,6 @@
 }
 
 :root {
-  --desk: #e9e7e2;
   --paper: #fcfaf4;
   --ink: #26241f;
   --muted: #625e54;
@@ -21,17 +20,13 @@
   --shade: #2822130d;
   --scale: 1;
   --reader: "EB Garamond", "Times New Roman", serif;
-  --width: 900px;
-  --gutter: clamp(24px, 4vw, 56px);
-  --edge: clamp(16px, 3.5vh, 40px);
+  --gutter: clamp(20px, 3vw, 40px);
   --bar: clamp(60px, 8vh, 80px);
-  --inset: max(calc(50% - var(--width) / 2), 24px);
 }
 :root[data-font=classic] { --reader: "Times New Roman", serif }
 :root[data-font=sans] { --reader: Arial, sans-serif }
 :root.night {
   color-scheme: dark;
-  --desk: #151617;
   --paper: #212222;
   --ink: #ece9df;
   --muted: #c0bdb4;
@@ -44,18 +39,15 @@
 body {
   margin: 0;
   color: var(--ink);
-  background: var(--desk);
+  background: var(--paper);
   font: 16px/1.3 "EB Garamond", "Times New Roman", serif;
 }
 .paper {
-  margin: var(--edge) var(--inset);
-  min-height: calc(100svh - 2 * var(--edge));
+  min-height: 100vh;
+  min-height: 100dvh;
   display: flex;
   flex-direction: column;
   padding-inline: var(--gutter);
-  background: var(--paper);
-  border-radius: 3px;
-  box-shadow: 0 0 0 1px #211a0a14, 0 2px 3px #201c1610, 0 9px 28px #201c1612;
   isolation: isolate;
 }
 .paper::before {
@@ -120,10 +112,9 @@ h1, h2, p { margin: 0 }
   margin: 0;
   padding: 13px;
   position: fixed;
-  inset: var(--panel-top)
-    calc(var(--inset) + var(--gutter)) auto auto;
+  inset: var(--panel-top) var(--gutter) auto auto;
   width: min(275px, calc(100% - var(--gutter) * 2));
-  max-height: calc(100svh - var(--bar) - var(--edge) - 16px);
+  max-height: calc(100dvh - var(--bar) - 16px);
   overflow: auto;
   font: 16px/1.4 Arial, sans-serif;
   background: var(--paper);
@@ -139,7 +130,7 @@ h1, h2, p { margin: 0 }
 #typeface option { background: var(--paper) }
 
 main { flex: 1; display: grid; grid-template-columns: minmax(0, 1fr) }
-.page { font-family: var(--reader); overflow-wrap: anywhere; scroll-margin-top: calc(var(--bar) + var(--edge)) }
+.page { font-family: var(--reader); overflow-wrap: anywhere; scroll-margin-top: var(--bar) }
 .cover {
   display: flex;
   flex-direction: column;
@@ -219,23 +210,16 @@ footer svg { width: 20px; height: 20px }
 .text h2 { font-size: 1.42em; line-height: 1.16; font-weight: 500; margin: 1.4em 0 .45em }
 .text h3 { font-weight: 600 }
 .text p { margin-bottom: .75em }
-.text a:not(.story h2 a, .chapter-label, .read), .text a:hover {
+.text a:not(.chapter-label), .text a:hover {
   text-decoration: underline;
   text-decoration-thickness: 1px;
   text-underline-offset: .15em;
 }
 .text a:hover { color: var(--muted) }
-.story { margin-top: 2em }
-.story + .story { padding-top: 2em; border-top: 1px solid var(--line) }
-.story h2 { font-size: 1.6em; margin-top: .3em }
-.story .read { display: inline-flex; gap: .4em; align-items: center; font-style: italic }
-.metadata, .status { color: var(--muted); font-style: italic }
-.status { text-align: center }
-#chronicles { max-width: 26em }
-#chronicles .series-title { text-align: center; margin: 0 0 .85em; font-style: italic }
-#chronicles .status { margin-top: 2em }
-article.text h1 { margin-bottom: .45em }
-article .metadata { text-align: center }
+.entries { text-align: center }
+.entries a { display: block; padding: .6em 0; font-size: 1.18em; line-height: 1.35; text-wrap: balance }
+.entries a + a { border-top: 1px solid var(--line) }
+.status { text-align: center; color: var(--muted); font-style: italic }
 article h2, article h3 { scroll-margin-top: calc(var(--bar) + 1em) }
 article :is(ul,ol) { padding-left: 1.3em }
 blockquote { border-left: 2px solid var(--line); padding-left: 1em; margin: 2em 0 1.2em; font-style: italic }
@@ -254,8 +238,7 @@ th, td { padding: .5em; border: 1px solid var(--line) }
 [data-font=sans] .index a, [data-font=sans] .byline { font-size: calc(20px * var(--scale)) }
 
 @media (max-width: 700px) {
-  :root { --inset: 0px; --edge: 0px; --bar: 64px; --gutter: clamp(20px, 6vw, 40px) }
-  .paper { box-shadow: none; border-radius: 0 }
+  :root { --bar: 64px; --gutter: clamp(20px, 6vw, 40px) }
   .cover { padding-block: 36px }
   .cover h1 { font-size: calc(clamp(36px, 10.2vw, 55px) * var(--scale)) }
   .byline { font-size: calc(clamp(18px, 4.8vw, 24px) * var(--scale)) }

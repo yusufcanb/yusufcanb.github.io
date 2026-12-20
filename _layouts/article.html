@@ -1,9 +1,9 @@
 ---
 layout: default
 ---
+{% assign section = site.data.navigation | where: "path", page.section | first %}
 <article id="{{ page.dir | split: '/' | last }}" class="page text">
-  <a class="chapter-label" href="{{ page.section | relative_url }}">Articles</a>
+  <a class="chapter-label" href="{{ section.path | relative_url }}">{{ section.title }}</a>
   <h1>{{ page.title | escape }}</h1>
-  {% include metadata.html entry=page %}
   {{ content }}
 </article>

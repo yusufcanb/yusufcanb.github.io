@@ -1,6 +1,6 @@
-- title: Resume
-  path: /resume/
-  icon: document
+- title: About
+  path: /about/
+  icon: person
 - title: Articles
   path: /articles/
   icon: quill
