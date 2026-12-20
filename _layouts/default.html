@@ -17,8 +17,9 @@
   {% if fallback %}<link rel="alternate" hreflang="x-default" href="{{ fallback.url | absolute_url }}">{% endif %}
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='4' fill='%23fcfaf4'/%3E%3Cpath d='M2 5Q7 3 12 6Q17 3 22 5V19Q17 17 12 20Q7 17 2 19ZM12 6V20' fill='none' stroke='%2326241f' stroke-width='1.7'/%3E%3C/svg%3E">
   <link rel="preload" href="{{ '/assets/fonts/garamond.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
-  <script src="{{ '/assets/reader.js' | relative_url }}"></script>
-  <link rel="stylesheet" href="{{ '/assets/reader.css' | relative_url }}">
+  {% assign reader_version = site.time | date: '%s' %}
+  <script src="{{ '/assets/reader.js' | relative_url }}?v={{ reader_version }}"></script>
+  <link rel="stylesheet" href="{{ '/assets/reader.css' | relative_url }}?v={{ reader_version }}">
 </head>
 <body>
   {% include icons.html %}
