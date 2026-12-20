@@ -1,11 +1,11 @@
 ---
 layout: section
-title: Articles
-summary: Articles by Yusuf Can Bayrak.
+title: Writing
+redirect_from: /articles/
 ---
 {% assign entries = site.pages | where: "kind", "article" %}
 {% assign groups = entries | group_by: "published_on" | sort: "name" | reverse %}
-<nav class="entries" aria-label="Articles">
+<nav class="entries" aria-label="Writing">
   {% for group in groups %}
     {% assign items = group.items | sort: "url" %}
     {% for entry in items %}

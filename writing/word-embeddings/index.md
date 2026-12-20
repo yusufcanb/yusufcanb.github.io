@@ -2,6 +2,7 @@
 layout: article
 kind: article
 title: Demystifying RAGs with Word Embeddings
+redirect_from: /articles/word-embeddings/
 published_on: "2025-07"
 ---
 

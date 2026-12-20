@@ -1,5 +1,5 @@
 title: Yusuf Can Bayrak
-description: Yusuf Can Bayrak, Builder. Articles and annual chronicles.
+description: ""
 url: https://yusufcanb.github.io
 baseurl: ""
 repository: yusufcanb/yusufcanb.github.io
@@ -15,13 +15,13 @@ exclude:
   - tests
 defaults:
   - scope:
-      path: "articles"
+      path: "writing"
     values:
-      section: /articles/
+      section: /writing/
   - scope:
-      path: "chronicles"
+      path: "dreams"
     values:
-      section: /chronicles/
+      section: /dreams/
 plugins:
   - jekyll-redirect-from
 redirect_from:

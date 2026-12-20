@@ -1,10 +1,10 @@
 - title: About
   path: /about/
   icon: person
-- title: Articles
-  path: /articles/
+- title: Writing
+  path: /writing/
   icon: quill
   reading: true
-- title: Chronicles
-  path: /chronicles/
+- title: Dreams
+  path: /dreams/
   icon: pictures

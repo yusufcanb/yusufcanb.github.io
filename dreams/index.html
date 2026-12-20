@@ -1,0 +1,15 @@
+---
+layout: section
+title: Dreams
+redirect_from: /chronicles/
+---
+<p>An ongoing experiment in artificial memory.</p>
+<p>Each year, I entrust a diffusion model with the cultural traces of my life. It compresses twelve months of human experience into a single machine-generated dream.</p>
+<p>I leave my signature on it.</p>
+
+{% assign years = site.pages | where: "kind", "dream" | sort: "title" | reverse %}
+<nav class="entries" aria-label="Dreams by year">
+  {% for year in years %}
+    <a href="{{ year.url | relative_url }}">{{ year.title | escape }}</a>
+  {% endfor %}
+</nav>

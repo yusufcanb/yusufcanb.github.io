@@ -3,8 +3,10 @@ layout: default
 title: Home
 ---
 <section id="contents" class="page cover">
-  <h1>{{ site.title }}</h1>
-  <p class="byline">Builder</p>
+  <h1>{{ site.title | escape }}</h1>
+  {% if site.description and site.description != empty %}
+    <p class="byline">{{ site.description | escape }}</p>
+  {% endif %}
   <nav class="index" aria-label="Chapters">
     {% for section in site.data.navigation %}
       <a href="{{ section.path | relative_url }}"{% if section.reading %} data-reading{% endif %}>
