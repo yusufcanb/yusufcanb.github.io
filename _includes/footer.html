@@ -1,26 +1,30 @@
 <footer>
-  {% if page.url == '/' %}
-    <small id="copyright">© <span id="year">{{ site.time | date: "%Y" }}</span> {{ site.title }}</small>
+  {% if page.translation_key == "home" %}
+    <small id="copyright">© <span id="year">{{ site.time | date: "%Y" }}</span> {{ site.title | escape }}</small>
   {% else %}
     {% assign sections = site.data.navigation %}
+    {% assign current = page.section | default: page.translation_key %}
+    {% assign previous = "home" %}
     {% for section in sections %}
-      {% if page.url == section.path or page.section == section.path %}
-        {% if page.url != section.path %}
-          {% assign previous = section %}
+      {% if current == section.id %}
+        {% if page.kind %}
+          {% assign previous = current %}
         {% elsif forloop.first == false %}
           {% assign prev_index = forloop.index0 | minus: 1 %}
-          {% assign previous = sections[prev_index] %}
+          {% assign previous = sections[prev_index].id %}
         {% endif %}
-        {% assign following = sections[forloop.index] %}
+        {% assign following = sections[forloop.index].id | default: "home" %}
         {% break %}
       {% endif %}
     {% endfor %}
-    <a id="previous" href="{{ previous.path | default: '/' | relative_url }}">
+    {% assign prev_page = edition | where: "translation_key", previous | first %}
+    {% assign next_page = edition | where: "translation_key", following | first %}
+    <a id="previous" href="{{ prev_page.url | relative_url }}">
       <svg aria-hidden="true"><use href="#arrow"/></svg>
-      <span>{{ previous.title | default: "Home" }}</span>
+      <span>{{ ui.titles[previous] }}</span>
     </a>
-    <a id="next" href="{{ following.path | default: '/' | relative_url }}">
-      <span>{{ following.title | default: "Home" }}</span>
+    <a id="next" href="{{ next_page.url | relative_url }}">
+      <span>{{ ui.titles[following] }}</span>
       <svg aria-hidden="true"><use href="#arrow"/></svg>
     </a>
   {% endif %}

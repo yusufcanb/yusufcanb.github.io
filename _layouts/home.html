@@ -1,0 +1,19 @@
+---
+layout: default
+---
+{% assign ui = site.data.ui[page.lang] %}
+{% assign edition = site.pages | where: "lang", page.lang %}
+<section id="contents" class="page cover">
+  <h1>{{ site.title | escape }}</h1>
+  <div class="byline">
+    <p>{{ ui.building | escape }} <span>{{ ui.expertise | escape }}</span></p>
+  </div>
+  <nav class="index" aria-label="{{ ui.chapters }}">
+    {% for section in site.data.navigation %}
+      {% assign chapter = edition | where: "translation_key", section.id | first %}
+      <a href="{{ chapter.url | relative_url }}"{% if section.reading %} data-reading{% endif %}>
+        <svg aria-hidden="true"><use href="#{{ section.icon }}"/></svg>{{ ui.titles[section.id] }}
+      </a>
+    {% endfor %}
+  </nav>
+</section>

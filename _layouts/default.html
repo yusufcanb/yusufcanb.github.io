@@ -1,17 +1,24 @@
+{% assign ui = site.data.ui[page.lang] -%}
+{% assign edition = site.pages | where: "lang", page.lang -%}
+{% assign home = edition | where: "translation_key", "home" | first -%}
+{% assign translations = site.pages | where: "translation_key", page.translation_key -%}
+{% assign original = translations | where: "original", true | first -%}
+{% assign fallback = translations | where: "lang", "en" | first | default: original -%}
 <!doctype html>
-<html lang="en">
+<html lang="{{ page.lang }}">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{% unless page.url == '/' %}{{ page.title | escape }} · {% endunless %}{{ site.title | escape }}</title>
-  {% if site.description and site.description != empty %}
-  <meta name="description" content="{{ site.description | escape }}">
-  {% endif %}
+  <title>{% unless page.translation_key == "home" %}{{ ui.titles[page.translation_key] | default: page.title | escape }} · {% endunless %}{{ site.title | escape }}</title>
   <link rel="canonical" href="{{ page.url | absolute_url }}">
+  {% for translation in translations %}
+  <link rel="alternate" hreflang="{{ translation.lang }}" href="{{ translation.url | absolute_url }}">
+  {% endfor %}
+  {% if fallback %}<link rel="alternate" hreflang="x-default" href="{{ fallback.url | absolute_url }}">{% endif %}
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='4' fill='%23fcfaf4'/%3E%3Cpath d='M2 5Q7 3 12 6Q17 3 22 5V19Q17 17 12 20Q7 17 2 19ZM12 6V20' fill='none' stroke='%2326241f' stroke-width='1.7'/%3E%3C/svg%3E">
   <link rel="preload" href="{{ '/assets/fonts/garamond.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
+  <script src="{{ '/assets/reader.js' | relative_url }}"></script>
   <link rel="stylesheet" href="{{ '/assets/reader.css' | relative_url }}">
-  <script defer src="{{ '/assets/reader.js' | relative_url }}"></script>
 </head>
 <body>
   {% include icons.html %}

@@ -2,7 +2,13 @@
 layout: article
 kind: article
 title: Demystifying RAGs with Word Embeddings
-redirect_from: /articles/word-embeddings/
+lang: en
+translation_key: word-embeddings
+original: true
+permalink: /writing/demystifying-rags-with-word-embeddings/
+redirect_from:
+  - /articles/word-embeddings/
+  - /writing/word-embeddings/
 published_on: "2025-07"
 ---
 
@@ -70,7 +76,7 @@ Human brains are not familiar with conceptualizing dimensions after 3-4 dimensio
 With just one dimension, we can only capture one aspect. Words line up on a single axis.
 
 <figure>
-  <a href="1d-feature-space.png"><img src="1d-feature-space.png" width="493" height="149" loading="lazy" alt="From cold to hot, the axis places ice at −1, snow at −0.5, water at 0, tea at 0.5, and fire at 1."></a>
+  <a href="{{ '/writing/word-embeddings/1d-feature-space.png' | relative_url }}"><img src="{{ '/writing/word-embeddings/1d-feature-space.png' | relative_url }}" width="493" height="149" loading="lazy" alt="From cold to hot, the axis places ice at −1, snow at −0.5, water at 0, tea at 0.5, and fire at 1."></a>
 </figure>
 
 **2D Feature Space: Temperature + Size**
@@ -78,7 +84,7 @@ With just one dimension, we can only capture one aspect. Words line up on a sing
 Now we can represent two features! Notice how "iceberg" and "ice" share coldness but differ in size.
 
 <figure>
-  <a href="2d-feature-space.png"><img src="2d-feature-space.png" width="480" height="386" loading="lazy" alt="A glacier, snow and an ice cube all lie on the cold side of the graph, at different heights for their sizes."></a>
+  <a href="{{ '/writing/word-embeddings/2d-feature-space.png' | relative_url }}"><img src="{{ '/writing/word-embeddings/2d-feature-space.png' | relative_url }}" width="480" height="386" loading="lazy" alt="A glacier, snow and an ice cube all lie on the cold side of the graph, at different heights for their sizes."></a>
 </figure>
 
 **3D Feature Space: Temperature + Size + Natural/Man-made**
@@ -86,7 +92,7 @@ Now we can represent two features! Notice how "iceberg" and "ice" share coldness
 Each dimension adds more expressive power.
 
 <figure>
-  <a href="3d-feature-space.png"><img src="3d-feature-space.png" width="719" height="569" loading="lazy" alt="A third axis from man-made to natural helps distinguish tea, water, snow, fire and a glacier."></a>
+  <a href="{{ '/writing/word-embeddings/3d-feature-space.png' | relative_url }}"><img src="{{ '/writing/word-embeddings/3d-feature-space.png' | relative_url }}" width="719" height="569" loading="lazy" alt="A third axis from man-made to natural helps distinguish tea, water, snow, fire and a glacier."></a>
 </figure>
 
 **Code Representation for 3D Feature Space**
@@ -148,7 +154,7 @@ An embedding model is like a specialized translator that converts words into num
 {: #rag-architecture-with-word-embeddings}
 
 <figure>
-  <a href="rag-architecture.png"><img src="rag-architecture.png" width="2440" height="743" loading="lazy" alt="A model converts documents to vectors for storage. At search time, it embeds the query, which retrieves similar documents for a language model to use in its answer."></a>
+  <a href="{{ '/writing/word-embeddings/rag-architecture.png' | relative_url }}"><img src="{{ '/writing/word-embeddings/rag-architecture.png' | relative_url }}" width="2440" height="743" loading="lazy" alt="A model converts documents to vectors for storage. At search time, it embeds the query, which retrieves similar documents for a language model to use in its answer."></a>
 </figure>
 
 ## Code Snippets

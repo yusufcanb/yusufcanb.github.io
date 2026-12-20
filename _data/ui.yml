@@ -1,0 +1,81 @@
+en:
+  name: English
+  building: Currently building agentic harnesses.
+  expertise: My expertise is AI, IoT and Product Compliance.
+  titles:
+    home: Home
+    about: About
+    writing: Writing
+    dreams: Dreams
+  chapters: Chapters
+  language: Language
+  settings: Reading settings
+  size: Text size
+  typeface: Typeface
+  sans: Sans serif
+  theme: Theme
+  white: White
+  sepia: Sepia
+  black: Black
+  light_mode: Restore light theme
+  dark_mode: Switch to black
+  status: Under construction
+  years: Dreams by year
+  in_language:
+    en: In English
+    de: In German
+    it: In Italian
+de:
+  name: Deutsch
+  building: Derzeit entwickle ich Harnesses für KI-Agenten.
+  expertise: Meine Fachgebiete sind KI, IoT und Produktkonformität.
+  titles:
+    home: Startseite
+    about: Über mich
+    writing: Texte
+    dreams: Träume
+  chapters: Kapitel
+  language: Sprache
+  settings: Leseeinstellungen
+  size: Schriftgröße
+  typeface: Schriftart
+  sans: Serifenlos
+  theme: Farbschema
+  white: Weiß
+  sepia: Sepia
+  black: Schwarz
+  light_mode: Helles Farbschema wiederherstellen
+  dark_mode: Zu Schwarz wechseln
+  status: In Arbeit
+  years: Träume nach Jahr
+  in_language:
+    en: Auf Englisch
+    de: Auf Deutsch
+    it: Auf Italienisch
+it:
+  name: Italiano
+  building: Attualmente sviluppo harness per agenti di IA.
+  expertise: Sono specializzato in IA, IoT e conformità dei prodotti.
+  titles:
+    home: Home
+    about: Chi sono
+    writing: Scritti
+    dreams: Sogni
+  chapters: Capitoli
+  language: Lingua
+  settings: Impostazioni di lettura
+  size: Dimensione del testo
+  typeface: Carattere
+  sans: Senza grazie
+  theme: Tema
+  white: Bianco
+  sepia: Seppia
+  black: Nero
+  light_mode: Ripristina il tema chiaro
+  dark_mode: Passa al tema nero
+  status: In costruzione
+  years: Sogni per anno
+  in_language:
+    en: In inglese
+    de: In tedesco
+    it: In italiano

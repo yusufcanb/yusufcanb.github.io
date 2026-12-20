@@ -1,7 +1,8 @@
 ---
 layout: section
-title: About
+lang: en
+translation_key: about
 redirect_from: /resume/
 ---
-Under construction
+{{ site.data.ui[page.lang].status }}
 {: .status}

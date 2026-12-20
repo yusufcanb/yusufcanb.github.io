@@ -1,27 +1,62 @@
 <header class="toolbar">
-  <a id="home-link" href="{{ '/' | relative_url }}" aria-label="Home" title="Home">
+  <a id="home-link" href="{{ home.url | relative_url }}" aria-label="{{ ui.titles.home }}" title="{{ ui.titles.home }}">
     <svg viewBox="0 0 24 24" aria-hidden="true">
       <path d="M3 10 12 2.5 21 10v10a1 1 0 0 1-1 1h-5.5v-8h-5v8H4a1 1 0 0 1-1-1Z"/>
     </svg>
   </a>
-  <div class="tools" hidden>
-    <button id="appearance" popovertarget="type-panel" aria-label="Reading settings" title="Reading settings">Aa</button>
-    <div id="type-panel" popover>
-      <div class="setting">
-        <label for="scale">Text size</label>
-        <output for="scale" id="percent"></output>
+  <div class="tools">
+    <details id="language" name="toolbar">
+      <summary aria-label="{{ ui.language }} · {{ ui.name }}" title="{{ ui.language }}">
+        <svg aria-hidden="true"><use href="#translate"/></svg>
+      </summary>
+      <nav class="panel" aria-label="{{ ui.language }}">
+        {% for language in site.data.ui %}
+          {% assign code = language[0] %}
+          {% assign translation = translations | where: "lang", code | first %}
+          {% if translation %}
+            <a lang="{{ code }}" hreflang="{{ code }}" href="{{ translation.url | relative_url }}"{% if code == page.lang %} aria-current="page"{% endif %}>
+              {{ language[1].name }}
+              {% if code == page.lang %}<svg aria-hidden="true"><use href="#check"/></svg>{% endif %}
+            </a>
+          {% endif %}
+        {% endfor %}
+      </nav>
+    </details>
+    <details id="settings" name="toolbar" hidden>
+      <summary id="appearance" aria-label="{{ ui.settings }}" title="{{ ui.settings }}">Aa</summary>
+      <div id="type-panel" class="panel">
+        <fieldset>
+          <legend>{{ ui.theme }}</legend>
+          <div class="palettes">
+            {% assign themes = "white,sepia,black" | split: "," %}
+            {% for preset in themes %}
+              <label>
+                <input type="radio" name="theme" value="{{ preset }}"{% if preset == 'white' %} checked{% endif %}>
+                <span data-theme="{{ preset }}">
+                  <svg aria-hidden="true"><use href="#check"/></svg>
+                  <span aria-hidden="true">Aa</span>
+                  {{ ui[preset] }}
+                </span>
+              </label>
+            {% endfor %}
+          </div>
+        </fieldset>
+        <div class="setting">
+          <label for="scale">{{ ui.size }}</label>
+          <output for="scale" id="percent"></output>
+        </div>
+        <input type="range" min="90" max="140" step="10" value="100" id="scale">
+        <div class="setting">
+          <label for="typeface">{{ ui.typeface }}</label>
+          <select id="typeface">
+            <option value="book">Garamond</option>
+            <option value="classic">Times</option>
+            <option value="sans">{{ ui.sans }}</option>
+          </select>
+        </div>
       </div>
-      <input type="range" min="90" max="140" step="10" value="100" id="scale">
-      <div class="setting">
-        <label for="typeface">Typeface</label>
-        <select id="typeface">
-          <option value="book">Garamond</option>
-          <option value="classic">Times</option>
-          <option value="sans">Sans serif</option>
-        </select>
-      </div>
-    </div>
-    <button id="theme" aria-label="Night mode" title="Night mode" aria-pressed="false">
+    </details>
+    <button id="theme" hidden data-dark="{{ ui.dark_mode }}" data-light="{{ ui.light_mode }}">
       <svg aria-hidden="true"><use href="#moon"/></svg>
     </button>
   </div>

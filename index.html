@@ -1,17 +1,5 @@
 ---
-layout: default
-title: Home
+layout: home
+lang: en
+translation_key: home
 ---
-<section id="contents" class="page cover">
-  <h1>{{ site.title | escape }}</h1>
-  {% if site.description and site.description != empty %}
-    <p class="byline">{{ site.description | escape }}</p>
-  {% endif %}
-  <nav class="index" aria-label="Chapters">
-    {% for section in site.data.navigation %}
-      <a href="{{ section.path | relative_url }}"{% if section.reading %} data-reading{% endif %}>
-        <svg aria-hidden="true"><use href="#{{ section.icon }}"/></svg>{{ section.title }}
-      </a>
-    {% endfor %}
-  </nav>
-</section>

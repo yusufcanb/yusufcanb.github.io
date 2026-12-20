@@ -13,11 +13,6 @@
 }
 
 :root {
-  --paper: #fcfaf4;
-  --ink: #26241f;
-  --muted: #625e54;
-  --line: #cfcbc1;
-  --shade: #2822130d;
   --scale: 1;
   --reader: "EB Garamond", "Times New Roman", serif;
   --gutter: clamp(20px, 3vw, 40px);
@@ -25,13 +20,28 @@
 }
 :root[data-font=classic] { --reader: "Times New Roman", serif }
 :root[data-font=sans] { --reader: Arial, sans-serif }
-:root.night {
+:root, [data-theme=white] {
+  color-scheme: light;
+  --paper: #fff;
+  --ink: #161616;
+  --muted: #595959;
+  --line: #d6d6d6;
+  --shade: #0000000d;
+}
+[data-theme=sepia] {
+  --paper: #f1e1bf;
+  --ink: #432f20;
+  --muted: #6a523c;
+  --line: #c9b698;
+  --shade: #432f2010;
+}
+[data-theme=black] {
   color-scheme: dark;
-  --paper: #212222;
-  --ink: #ece9df;
-  --muted: #c0bdb4;
-  --line: #4a4b49;
-  --shade: #fefbf114;
+  --paper: #000;
+  --ink: #eee;
+  --muted: #bdbdbd;
+  --line: #393939;
+  --shade: #ffffff17;
 }
 
 * { box-sizing: border-box }
@@ -50,7 +60,7 @@ body {
   padding-inline: var(--gutter);
   isolation: isolate;
 }
-.paper::before {
+[data-theme=sepia] .paper::before {
   content: "";
   position: fixed;
   inset: 0;
@@ -93,27 +103,30 @@ h1, h2, p { margin: 0 }
   background: var(--paper);
   border-bottom: 1px solid var(--line);
 }
-.toolbar button, #home-link, footer a, .tools, .setting {
+.toolbar button, .toolbar summary, #home-link, footer a, .tools, .setting {
   display: flex;
   align-items: center;
   min-height: 44px;
   gap: 10px;
 }
-.toolbar button, #home-link {
+.toolbar button, .toolbar summary, #home-link {
   justify-content: center;
   min-width: 44px;
   border-radius: 4px;
 }
 #home-link { margin-left: -11px }
 .tools { margin-left: auto; margin-right: -11px; gap: 5px }
+.toolbar summary { cursor: pointer; list-style: none }
+.toolbar summary::-webkit-details-marker { display: none }
 #appearance { font: 25px/1 "EB Garamond", serif; letter-spacing: -.05em }
-#home-link:hover, .toolbar button:hover, .toolbar button:focus-visible { background: var(--shade) }
-[popover] {
+#home-link:hover, .toolbar button:hover, .toolbar summary:hover, .toolbar details[open] summary,
+#language a:hover { background: var(--shade) }
+.panel {
   margin: 0;
-  padding: 13px;
-  position: fixed;
-  inset: var(--panel-top) var(--gutter) auto auto;
-  width: min(275px, calc(100% - var(--gutter) * 2));
+  position: absolute;
+  top: calc(100% - 4px);
+  right: 0;
+  width: min(304px, 100%);
   max-height: calc(100dvh - var(--bar) - 16px);
   overflow: auto;
   font: 16px/1.4 Arial, sans-serif;
@@ -123,10 +136,34 @@ h1, h2, p { margin: 0 }
   border-radius: 6px;
   box-shadow: 0 5px 24px #0001, 0 1px 5px #0001;
 }
-#type-panel { padding: 10px 20px 16px }
-.setting { justify-content: space-between }
-#scale { width: 100%; accent-color: var(--ink); margin: 2px 0 16px; cursor: pointer }
-#typeface { border: 1px solid var(--line); background: transparent; padding: 6px; font-size: 15px; color: inherit }
+#language .panel { width: min(170px, 100%); right: 80px; padding: 5px }
+#language a { display: flex; padding: 0 12px; align-items: center; justify-content: space-between; min-height: 44px; border-radius: 3px }
+#language a svg { width: 18px; height: 18px; stroke-width: 2 }
+#type-panel { padding: 16px 16px 12px }
+#type-panel fieldset { margin: 0 0 10px; padding: 0; border: 0; min-width: 0 }
+#type-panel legend { padding: 0 0 10px }
+.palettes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px }
+.palettes label { position: relative; cursor: pointer }
+.palettes input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer }
+.palettes [data-theme] {
+  background: var(--paper);
+  color: var(--ink);
+  display: grid;
+  gap: 4px;
+  padding: 9px 0;
+  text-align: center;
+  border: 1px solid color-mix(in srgb, currentColor 32%, var(--paper));
+  border-radius: 4px;
+  font-size: 13px;
+}
+.palettes [data-theme] span { font: 24px/1 var(--reader) }
+.palettes svg { display: none; position: absolute; top: 3px; right: 3px; width: 14px; height: 14px; stroke-width: 2.4 }
+.palettes input:checked + span svg { display: block }
+.palettes label:has(:checked) { border-radius: 4px; box-shadow: 0 0 0 2px var(--ink) }
+.palettes label:has(:focus-visible) { outline: 1px dashed; outline-offset: 4px }
+.setting { justify-content: space-between; flex-wrap: wrap }
+#scale { width: 100%; accent-color: var(--ink); margin: 0 0 12px; cursor: pointer }
+#typeface { border: 1px solid var(--line); background: transparent; padding: 6px; font-size: 16px; color: inherit }
 #typeface option { background: var(--paper) }
 
 main { flex: 1; display: grid; grid-template-columns: minmax(0, 1fr) }
@@ -150,6 +187,7 @@ h1 { font-weight: 500; text-align: center; line-height: 1.06; letter-spacing: -.
   text-align: center;
   margin-top: 7px;
 }
+.byline span { display: block }
 .index { width: min(100%, 455px); margin-top: clamp(42px, 7vh, 80px) }
 .chapter-label {
   display: flex;
@@ -225,7 +263,7 @@ footer svg { width: 20px; height: 20px }
 article h2, article h3 { scroll-margin-top: calc(var(--bar) + 1em) }
 article :is(ul,ol) { padding-left: 1.3em }
 blockquote { border-left: 2px solid var(--line); padding-left: 1em; margin: 2em 0 1.2em; font-style: italic }
-details { border-block: 1px solid var(--line); padding-block: .6em }
+main details { border-block: 1px solid var(--line); padding-block: .6em }
 summary { cursor: pointer }
 figure { margin: 1.5em 0; text-align: center }
 figure img { max-width: 100%; height: auto; background: white }
@@ -260,7 +298,7 @@ th, td { padding: .5em; border: 1px solid var(--line) }
   .cover { padding-block: 28px }
 }
 @media print {
-  :root, :root.night { color-scheme: light; --ink: black; --muted: #333; --scale: 1; --bar: 0px }
+  :root, :root[data-theme] { color-scheme: light; --ink: black; --muted: #333; --scale: 1; --bar: 0px }
   .paper, body { margin: 0; padding: 0; background: white; box-shadow: none; display: block }
   .paper::before, .toolbar, footer, details { display: none }
   main { display: block }

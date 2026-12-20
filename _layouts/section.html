@@ -1,7 +1,28 @@
 ---
 layout: default
 ---
-<section id="{{ page.title | slugify }}" class="page text">
-  <h1>{{ page.title | escape }}</h1>
+{% assign ui = site.data.ui[page.lang] %}
+<section id="{{ page.translation_key }}" class="page text">
+  <h1>{{ ui.titles[page.translation_key] | escape }}</h1>
   {{ content }}
+  {% if page.translation_key == "writing" %}
+    {% assign articles = site.pages | where: "kind", "article" %}
+    {% assign originals = articles | where: "original", true | sort: "published_on" | reverse %}
+    <nav class="entries" aria-label="{{ ui.titles.writing }}">
+      {% for original in originals %}
+        {% assign entry = articles | where: "translation_key", original.translation_key | where: "lang", page.lang | first | default: original %}
+        <a href="{{ entry.url | relative_url }}" hreflang="{{ entry.lang }}">
+          <span lang="{{ entry.lang }}">{{ entry.title | escape }}</span>
+          {% if entry.lang != page.lang %}<small>({{ ui.in_language[entry.lang] }})</small>{% endif %}
+        </a>
+      {% endfor %}
+    </nav>
+  {% elsif page.translation_key == "dreams" %}
+    {% assign years = site.pages | where: "kind", "dream" | where: "lang", page.lang | sort: "title" | reverse %}
+    <nav class="entries" aria-label="{{ ui.years }}">
+      {% for year in years %}
+        <a href="{{ year.url | relative_url }}">{{ year.title | escape }}</a>
+      {% endfor %}
+    </nav>
+  {% endif %}
 </section>

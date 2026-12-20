@@ -17,11 +17,11 @@ defaults:
   - scope:
       path: "writing"
     values:
-      section: /writing/
+      section: writing
   - scope:
       path: "dreams"
     values:
-      section: /dreams/
+      section: dreams
 plugins:
   - jekyll-redirect-from
 redirect_from:
