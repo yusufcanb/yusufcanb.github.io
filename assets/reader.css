@@ -292,6 +292,46 @@ main details { border-block: 1px solid var(--line); padding-block: .6em }
 summary { cursor: pointer }
 figure { margin: 1.5em 0; text-align: center }
 figure img { max-width: 100%; height: auto; background: white }
+/* Dreams */
+.dream {
+  container-type: inline-size;
+  width: min(100%, 1120px);
+  padding-top: 0;
+  --art-height: min(52dvh, 100dvh - 2 * var(--bar) - 88px);
+}
+.dream > header {
+  /* The first half of the viewport holds the toolbar, heading and half the image. */
+  min-height: calc(50dvh - var(--bar) - min(var(--art-height) / 2, 50cqi / var(--art-ratio)));
+  display: grid;
+  align-content: center;
+  padding-block: 10px;
+}
+.dream .chapter-label { width: 100%; margin-bottom: .65em }
+.dream h1 { margin: 0; font-size: 2em }
+.dream-artwork { margin: 0 }
+.dream-artwork > a { display: block; width: fit-content; margin-inline: auto; cursor: zoom-in }
+.dream-artwork img { display: block; width: auto; max-height: var(--art-height) }
+.dream-artwork figcaption {
+  max-width: 72ch;
+  margin: 1em auto 0;
+  font-size: .9em;
+  font-style: italic;
+  text-align: center;
+  text-wrap: pretty;
+}
+.dream-artwork p:last-child { margin-bottom: 0 }
+@media (max-height: 620px) and (orientation: landscape) {
+  .dream > header {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1em;
+    padding-block: 0;
+  }
+  .dream .chapter-label { width: auto; margin: 0; gap: 0; min-height: 44px }
+  .dream h1 { font-size: 1.15em }
+}
+
 pre, .table-scroll { overflow: auto; max-width: 100%; overscroll-behavior-inline: contain }
 code { font: .74em/1.6 ui-monospace, monospace }
 pre { padding: .8em; background: var(--shade); line-height: 1.2 }

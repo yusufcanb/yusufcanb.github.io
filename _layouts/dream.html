@@ -1,0 +1,19 @@
+---
+layout: default
+---
+{% assign chapter = site.pages | where: "lang", page.lang | where: "translation_key", page.section | first %}
+{% assign original = site.pages | where: "translation_key", page.translation_key | where: "original", true | first %}
+{% assign artwork = original.artwork %}
+{% assign image_url = artwork.src | relative_url %}
+<article id="{{ page.translation_key }}" class="page text dream" style="--art-ratio: calc({{ artwork.width }} / {{ artwork.height }})">
+  <header>
+    <a class="chapter-label" href="{{ chapter.url | relative_url }}">{{ site.data.ui[page.lang].titles[page.section] }}</a>
+    <h1>{{ page.title | escape }}</h1>
+  </header>
+  <figure class="dream-artwork">
+    <a href="{{ image_url }}">
+      <img src="{{ image_url }}" width="{{ artwork.width }}" height="{{ artwork.height }}" alt="{{ page.artwork_alt | escape }}">
+    </a>
+    <figcaption>{{ content | strip }}</figcaption>
+  </figure>
+</article>
