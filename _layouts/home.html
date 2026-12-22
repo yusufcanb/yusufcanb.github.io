@@ -4,6 +4,9 @@ layout: default
 {% assign ui = site.data.ui[page.lang] %}
 {% assign edition = site.pages | where: "lang", page.lang %}
 <section id="contents" class="page cover">
+  <a class="portrait" href="https://github.com/yusufcanb" rel="noreferrer" title="{{ ui.github_profile | escape }}">
+    <img src="https://avatars.githubusercontent.com/u/9295668?s=320" referrerpolicy="no-referrer" width="320" height="320" alt="{{ site.title | escape }} · {{ ui.github_profile | escape }}">
+  </a>
   <h1>{{ site.title | escape }}</h1>
   <div class="byline">
     <p>{{ ui.building | escape }} <span>{{ ui.expertise | escape }}</span></p>

@@ -1,5 +1,6 @@
 en:
   name: English
+  github_profile: GitHub profile
   building: Currently building agentic harnesses.
   expertise: My expertise is AI, IoT and Product Compliance.
   titles:
@@ -23,6 +24,7 @@ en:
   no_articles: No articles in English yet.
 de:
   name: Deutsch
+  github_profile: GitHub-Profil
   building: Derzeit entwickle ich Harnesses für KI-Agenten.
   expertise: Meine Fachgebiete sind KI, IoT und Produktkonformität.
   titles:
@@ -46,6 +48,7 @@ de:
   no_articles: Noch keine Artikel auf Deutsch.
 it:
   name: Italiano
+  github_profile: Profilo GitHub
   building: Attualmente sviluppo harness per agenti di IA.
   expertise: Sono specializzato in IA, IoT e conformità dei prodotti.
   titles:
